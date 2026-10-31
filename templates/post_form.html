@@ -10,11 +10,30 @@
         {% csrf_token %}
 
         {% for field in form %}
-            <div class="form-post">
-                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
-                {{ field }}
-            </div>
+            {% if field.name != 'tag' and field.name != 'new_tag'%}
+                <div class="form-post">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+                </div>
+            {% endif %}
         {% endfor %}
+
+        <div class="tag-row">
+            <div class="tag-select">
+                <label>{{ form.tag.label }}</label>
+                <div class="tag-list">
+                    {{ form.tag }}
+                </div>
+            </div>
+
+            <div class="new-tag">
+                <label for="{{ form.new_tag.id_for_label }}">
+                    {{ form.new_tag.label }}
+                </label>
+                {{ form.new_tag }}
+            </div>
+        </div>
+
         <button type="submit" class="save-button button">Save</button>
     </form>
 

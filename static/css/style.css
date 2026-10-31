@@ -177,12 +177,12 @@ footer {
     gap: 10px;
 }
 
-.form-post {
+.form-post, .new-tag {
     display: flex;
     flex-direction: column;
 }
 
-.form-post input {
+.form-title, .new-tag input {
     border: 1px solid #000000;
     border-radius: 2px;
     padding: 4px;
@@ -190,7 +190,7 @@ footer {
     width: 100%;
 }
 
-.form-post select {
+.form-select {
     padding: 4px;
     max-width: 100px;
     width: 100%;
@@ -198,6 +198,17 @@ footer {
 
 .form-post input[type="file"] {
     border: none;
+}
+
+.tag-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 40px;
+}
+
+.tag-select, .new-tag {
+    display: flex;
+    flex-direction: column;
 }
 
 .save-button {
