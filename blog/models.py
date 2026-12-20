@@ -4,7 +4,38 @@ from django_ckeditor_5.fields import CKEditor5Field
 
 # Create your models here.
 
-class Tag(models.Model):
+class Topic(models.Model):
+    TOPIC_CHOICES = {
+        'anime': 'Anime',
+        'arts': 'Arts',
+        'books': 'Books',
+        'chess': 'Chess',
+        'coding': 'Coding',
+        'computer-science': 'Computer Science',
+        'culture': 'Culture',
+        'economics': 'Economics',
+        'education': 'Education',
+        'engineering': 'Engineering',
+        'food': 'Food',
+        'game': 'Game',
+        'history': 'History',
+        'hobby': 'Hobby',
+        'literature': 'Literature',
+        'manga': 'Manga',
+        'mathematics': 'Mathematics',
+        'music': 'Music',
+        'personal': 'Personal',
+        'philosophy': 'Philosophy',
+        'photography': 'Photography',
+        'politics': 'Politics',
+        'productivity': 'Productivity',
+        'psychology': 'Psychology',
+        'sciences': 'Sciences',
+        'sports': 'Sports',
+        'technology': 'Technology',
+        'traveling': 'Traveling',
+    }
+
     name = models.CharField(max_length=50, unique=True)
 
     def __str__(self):
@@ -22,7 +53,7 @@ class Post(models.Model):
     created_by = models.CharField(max_length=20, choices=CREATED_BY_CHOICES, default='author')
     content = CKEditor5Field(config_name='default')
     thumbnail = models.ImageField(upload_to='media/img/', blank=True, null=True)
-    tag = models.ManyToManyField(Tag, related_name="posts", blank=True)
+    topics = models.ManyToManyField(Topic, related_name='posts')
 
     def __str__(self):
         return self.title
