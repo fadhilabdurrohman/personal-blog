@@ -17,7 +17,7 @@ def show_post(request):
     if query:
         posts = posts.filter(title__icontains=query)
     if selected_topic:
-        posts = posts.filter(topic__name=selected_topic)
+        posts = posts.filter(topics__name=selected_topic)
 
     return render(request, 'post_list.html', {'posts': posts.distinct(), 'topics': topics, 'query': query, 'selected_topic': selected_topic})
 
