@@ -1,5 +1,5 @@
 from .forms import PostForm
-from .models import Tag, Post
+from .models import Topic, Post
 from django.contrib.auth import login, logout
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import AuthenticationForm
@@ -10,16 +10,16 @@ from django.shortcuts import render, redirect, get_object_or_404
 
 def show_post(request):
     posts = Post.objects.all().order_by('-created_at')
-    tags = Tag.objects.all()
+    topics = Topic.objects.all()
     query = request.GET.get('query', '').strip()
-    selected_tag = request.GET.get('tag', '').strip()
+    selected_topic = request.GET.get('topic', '').strip()
 
     if query:
         posts = posts.filter(title__icontains=query)
-    if selected_tag:
-        posts = posts.filter(tag__name=selected_tag)
+    if selected_topic:
+        posts = posts.filter(topic__name=selected_topic)
 
-    return render(request, 'post_list.html', {'posts': posts.distinct(), 'tags': tags, 'query': query, 'selected_tag': selected_tag})
+    return render(request, 'post_list.html', {'posts': posts.distinct(), 'topics': topics, 'query': query, 'selected_topic': selected_topic})
 
 def post_detail(request, pk):
     post = get_object_or_404(Post, pk=pk)
