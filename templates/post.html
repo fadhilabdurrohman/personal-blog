@@ -29,8 +29,9 @@
         {% if user.is_superuser %}
             <div class="post-action">
                 <a href="{% url 'blog:update' pk=post.pk %}">Edit</a>
-                <a href="{% url 'blog:delete' pk=post.pk %}">Delete</a>
+                <a href="#delete-modal" class="delete-button" onclick="document.getElementById('delete-modal').showModal(); return false;">Delete</a>
             </div>
+            {% include "components/post_delete_confirm.html" %}
         {% endif %}
     </div>
 

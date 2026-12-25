@@ -250,12 +250,23 @@ footer {
 }
 
 /* Delete */
+#delete-modal {
+    margin: auto;
+    padding: 40px 70px;
+    border: 1px solid #000000;
+    border-radius: 2px;
+    background-color: #FFFFF8;
+}
+
+#delete-modal::backdrop {
+    background-color: rgba(0, 0, 0, 0.4);
+}
+
 .delete {
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    min-height: 60vh;
     gap: 35px;
 }
 
@@ -266,21 +277,26 @@ footer {
 
 .delete-form {
     display: flex;
-    gap: 50px
+    justify-content: center;
+    align-items: center;
+    gap: 50px;
 }
 
 .delete-button {
     border: none;
-    font-size: 1rem;
+    background: none;
+    font: inherit;
     color: #DC3545;
     cursor: pointer;
 }
 
 .back {
     text-decoration: none;
+    cursor: pointer;
 }
 
-.delete-button:hover, .back:hover {
+.delete-button:hover,
+.back:hover {
     text-decoration: underline;
 }
 

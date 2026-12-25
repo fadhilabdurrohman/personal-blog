@@ -1,0 +1,10 @@
+<dialog id="delete-modal">
+    <div class="delete">
+        <p class="delete-confirm">Are you sure?</p>
+        <form method="post" action="{% url 'blog:delete' pk=post.pk %}" class="delete-form">
+            {% csrf_token %}
+            <button type="submit" class="delete-button">Delete</button>
+            <a href="#" class="back" onclick="this.closest('dialog').close(); return false;">Cancel</a>
+        </form>
+    </div>
+</dialog>
