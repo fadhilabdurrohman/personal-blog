@@ -341,6 +341,37 @@ footer {
     text-decoration: underline;
 }
 
+/* Pagination */
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 24px;
+    font-size: 0.9rem;
+}
+
+.pagination:empty {
+    display: none;
+}
+
+.pagination button {
+    border: none;
+    font: inherit;
+}
+
+.pagination button:hover {
+    background-color: transparent;
+}
+
+.pagination button:not(:disabled):hover {
+    text-decoration: underline;
+}
+
+.pagination button:disabled {
+    color: #999999;
+    cursor: default;
+}
+
 /* Mobile */
 @media (max-width: 768px) {
     body {
@@ -451,5 +482,10 @@ footer {
 
     .delete-confirm {
         font-size: 1.25rem;
+    }
+
+    .pagination {
+        gap: 12px;
+        font-size: 0.8rem;
     }
 }

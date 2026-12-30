@@ -4,6 +4,7 @@ from django.contrib.auth import login, logout
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import AuthenticationForm
 from django.core.exceptions import PermissionDenied
+from django.core.paginator import Paginator
 from django.db.models import Q
 from django.http import JsonResponse
 from django.shortcuts import render, redirect, get_object_or_404
@@ -18,7 +19,8 @@ def show_post(request):
 def posts_api(request):
     q = request.GET.get("query", "").strip()
     topic = request.GET.get("topic", "").strip()
-    posts = Post.objects.prefetch_related("topics").order_by("-created_at")
+    page = request.GET.get("page", 1)
+    posts = Post.objects.prefetch_related("topics").order_by("-created_at", "-pk")
 
     if q:
         posts = posts.filter(
@@ -30,8 +32,12 @@ def posts_api(request):
     if topic:
         posts = posts.filter(topics__name=topic)
 
+    # Pagination
+    paginator = Paginator(posts.distinct(), 10)
+    page_obj = paginator.get_page(page)
+
     data = []
-    for post in posts.distinct():
+    for post in page_obj:
         data.append({
             "title": post.title,
             "url": reverse("blog:post", args=[post.pk]),
@@ -44,6 +50,8 @@ def posts_api(request):
     return JsonResponse({
         "posts": data,
         "topics": list(Topic.objects.values_list("name", flat=True)),
+        "page": page_obj.number,
+        "total_pages": paginator.num_pages,
     })
 
 def post_detail(request, pk):

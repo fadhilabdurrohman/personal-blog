@@ -66,3 +66,20 @@ export function renderTopics(container, topics, activeTopic, onSelect) {
         container.append(button);
     })
 }
+
+export function renderPagination(container, page, totalPages, onSelect) {
+    container.replaceChildren();
+    if (totalPages <= 1) return;
+
+    const prev = createElement("button", "button", "Prev");
+    const next = createElement("button", "button", "Next");
+    const info = createElement("span", "", `${page} of ${totalPages}`);
+
+    prev.disabled = page === 1;
+    next.disabled = page === totalPages;
+
+    prev.onclick = () => onSelect(--page);
+    next.onclick = () => onSelect(++page);
+
+    container.append(prev, info, next);
+}
