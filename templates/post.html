@@ -1,5 +1,20 @@
 {% extends "base.html" %}
+{% load static %}
 {% block title %}{{ post.title }} - Fadhil{% endblock title %}
+
+{% block extra_head %}
+    <!-- Highlight.js -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/github.min.css">
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
+
+    <!-- KaTeX -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.6/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.6/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.6/dist/contrib/auto-render.min.js"></script>
+
+    <!-- Post content -->
+    <script defer src="{% static 'js/post-content.js' %}"></script>
+{% endblock %}
 
 {% block content %}
 <article class="post-detail">
@@ -11,9 +26,9 @@
     <header class="post-header">
         <h1>{{ post.title }}</h1>
         <p class="info">{{ post.created_at|date:"d F Y" }} | Created by {{ post.get_created_by_display }}</p>
-        <div class="post-tag">
-            {% for tag in post.tag.all %}
-                <span>{{ tag.name }}</span>
+        <div class="post-topic">
+            {% for topic in post.topics.all %}
+                <span>{{ topic.name }}</span>
             {% endfor %}
         </div>
     </header>
