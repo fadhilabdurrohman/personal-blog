@@ -3,6 +3,18 @@
 {% block title %}{{ post.title }} - Fadhil{% endblock title %}
 
 {% block extra_head %}
+    <!-- SEO -->
+    <meta name="description" content="{{ post.content|striptags|truncatechars:160 }}">
+    <link rel="canonical" href="{{ url }}">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="{{ post.title }}">
+    <meta property="og:description" content="{{ post.content|striptags|truncatechars:160 }}">
+    <meta property="og:url" content="{{ url }}">
+
+    {% if thumbnail %}<meta property="og:image" content="{{ thumbnail }}">{% endif %}
+
     <!-- Highlight.js -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/github.min.css">
     <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>

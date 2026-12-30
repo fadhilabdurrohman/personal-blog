@@ -14,13 +14,13 @@ from django.urls import reverse
 # Create your views here.
 
 def show_post(request):
-    return render(request, "post_list.html")
+    return render(request, 'post_list.html')
 
 def posts_api(request):
-    q = request.GET.get("query", "").strip()
-    topic = request.GET.get("topic", "").strip()
-    page = request.GET.get("page", 1)
-    posts = Post.objects.prefetch_related("topics").order_by("-created_at", "-pk")
+    q = request.GET.get('query', '').strip()
+    topic = request.GET.get('topic', '').strip()
+    page = request.GET.get('page', 1)
+    posts = Post.objects.prefetch_related('topics').order_by('-created_at', '-pk')
 
     if q:
         posts = posts.filter(
@@ -39,25 +39,29 @@ def posts_api(request):
     data = []
     for post in page_obj:
         data.append({
-            "title": post.title,
-            "url": reverse("blog:post", args=[post.slug]),
-            "thumbnail": post.thumbnail.url if post.thumbnail else None,
-            "date": date(post.created_at, "d F Y"),
-            "author": post.get_created_by_display(),
-            "topics": [t.name for t in post.topics.all()],
+            'title': post.title,
+            'url': reverse('blog:post', args=[post.slug]),
+            'thumbnail': post.thumbnail.url if post.thumbnail else None,
+            'date': date(post.created_at, 'd F Y'),
+            'author': post.get_created_by_display(),
+            'topics': [t.name for t in post.topics.all()],
         })
 
     return JsonResponse({
-        "posts": data,
-        "topics": list(Topic.objects.values_list("name", flat=True)),
-        "page": page_obj.number,
-        "total_pages": paginator.num_pages,
+        'posts': data,
+        'topics': list(Topic.objects.values_list('name', flat=True)),
+        'page': page_obj.number,
+        'total_pages': paginator.num_pages,
     })
 
 def post_detail(request, slug):
     post = get_object_or_404(Post, slug=slug)
 
-    return render(request, 'post.html', {'post': post})
+    return render(request, 'post.html', {
+        'post': post,
+        'url': request.build_absolute_uri(request.path),
+        'thumbnail': request.build_absolute_uri(post.thumbnail.url) if post.thumbnail else None,
+    })
 
 def login_user(request):
     form = AuthenticationForm(request, data=request.POST or None)
@@ -73,7 +77,7 @@ def logout_user(request):
     logout(request)
     return redirect('blog:post_list')
 
-@login_required(login_url="/login/")
+@login_required(login_url='/login/')
 def create_post(request):
     if not request.user.is_superuser:
         raise PermissionDenied
@@ -85,7 +89,7 @@ def create_post(request):
 
     return render(request, 'post_form.html', {'form': form})
 
-@login_required(login_url="/login/")
+@login_required(login_url='/login/')
 def update_post(request, pk):
     if not request.user.is_superuser:
         raise PermissionDenied
@@ -98,7 +102,7 @@ def update_post(request, pk):
 
     return render(request, 'post_form.html', {'form': form, 'post': post})
 
-@login_required(login_url="/login/")
+@login_required(login_url='/login/')
 def delete_post(request, pk):
     if not request.user.is_superuser:
         raise PermissionDenied
