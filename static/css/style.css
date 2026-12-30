@@ -188,52 +188,58 @@ footer {
 
 /* Form */
 .post-form {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
+    display: grid;
+    grid-template-columns: minmax(0, 600px) 1fr;
+    gap: 20px;
 }
 
-.form-post, .new-topic {
-    display: flex;
-    flex-direction: column;
+.post-form > * {
+    grid-column: 1 / -1;
+    min-width: 0;
 }
 
-.form-title, .new-topic input {
+.form-post:has(.form-title, .form-select) {
+    grid-column: auto;
+}
+
+.form-post, .topic-select {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-title, .save-button {
+    padding: 4px;
     border: 1px solid #000000;
     border-radius: 2px;
-    padding: 4px;
-    max-width: 600px;
-    width: 100%;
 }
 
 .form-select {
     padding: 4px;
     max-width: 100px;
-    width: 100%;
-}
-
-.form-post input[type="file"] {
-    border: none;
-}
-
-.topic-row {
-    display: flex;
-    align-items: flex-start;
-    gap: 40px;
-}
-
-.topic-select, .new-topic {
-    display: flex;
-    flex-direction: column;
 }
 
 .save-button {
-    padding: 4px;
-    margin-top: 30px;
-    width: 100%;
-    max-width: 50px;
-    border: 1px solid #000000;
-    border-radius: 2px;
+    margin-top: 10px;
+    width: 50px;
+}
+
+.form-back-button {
+    padding-top: 35px;
+}
+
+/* Topic */
+.form-topic {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 8px 12px;
+}
+
+.form-topic label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
 }
 
 .form-back-button {
