@@ -6,7 +6,7 @@
 </head>
 <body>
     
-    <form method="post" class="post-form">
+    <form method="post" class="post-form" enctype="multipart/form-data">
         {% csrf_token %}
 
         {% for field in form %}
@@ -32,7 +32,7 @@
 
     <div class="form-back-button">
         {% if post %}
-            <a href="{% url 'blog:post' post.pk %}" class="symbol"><<</a> Back to <a href="{% url 'blog:post' post.pk %}">homepage</a>
+            <a href="{% url 'blog:post' post.slug %}" class="symbol"><<</a> Back to <a href="{% url 'blog:post' post.slug %}">homepage</a>
         {% else %}
             <a href="{% url 'blog:post_list' %}" class="symbol"><<</a> Back to <a href="{% url 'blog:post_list' %}">homepage</a>
         {% endif %}

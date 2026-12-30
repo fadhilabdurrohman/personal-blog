@@ -126,6 +126,13 @@ footer {
     text-decoration: none;
 }
 
+.post-topic {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    margin-top: 6px;
+}
+
 /* Post detail */
 .post-detail {
     display: flex;

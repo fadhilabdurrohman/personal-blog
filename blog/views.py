@@ -40,7 +40,7 @@ def posts_api(request):
     for post in page_obj:
         data.append({
             "title": post.title,
-            "url": reverse("blog:post", args=[post.pk]),
+            "url": reverse("blog:post", args=[post.slug]),
             "thumbnail": post.thumbnail.url if post.thumbnail else None,
             "date": date(post.created_at, "d F Y"),
             "author": post.get_created_by_display(),
@@ -54,8 +54,8 @@ def posts_api(request):
         "total_pages": paginator.num_pages,
     })
 
-def post_detail(request, pk):
-    post = get_object_or_404(Post, pk=pk)
+def post_detail(request, slug):
+    post = get_object_or_404(Post, slug=slug)
 
     return render(request, 'post.html', {'post': post})
 
@@ -94,7 +94,7 @@ def update_post(request, pk):
     form = PostForm(request.POST or None, request.FILES or None, instance=post)
     if request.method == 'POST' and form.is_valid():
         form.save()
-        return redirect('blog:post', pk=pk)
+        return redirect('blog:post', slug=post.slug)
 
     return render(request, 'post_form.html', {'form': form, 'post': post})
 

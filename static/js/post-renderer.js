@@ -29,7 +29,8 @@ function createPostCard(post) {
     info.append(link, createElement("p", "info", meta));
 
     // Topics
-    const topics = createElement("div", "post-topic", post.topics.join(" "));
+    const topics = createElement("div", "post-topic");
+    post.topics.forEach(topic => {topics.append(createElement("span", "", topic))})
     card.append(info, topics);
 
     return card;
