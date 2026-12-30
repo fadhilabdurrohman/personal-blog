@@ -1,11 +1,11 @@
-@import url('https://jsdelivr.net');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap');
 
 /* Global */
 *:where(:not(.katex, .katex *, .hljs, .hljs *)) {
     padding: 0;
     margin: 0;
     background-color: #FFFFF8;
-    font-family: 'JetBrainsMono Nerd Font', monospace, serif, sans-serif;
+    font-family: 'JetBrains Mono', monospace, serif, sans-serif;
     color: #000000;
 }
 
