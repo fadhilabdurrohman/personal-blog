@@ -2,6 +2,7 @@
 <head>
     {{ form.media }}
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="icon" type="image/png" href="{% static 'img/favicon.png' %}">
     <title>Create</title>
 </head>
 <body>
@@ -32,9 +33,9 @@
 
     <div class="form-back-button">
         {% if post %}
-            <a href="{% url 'blog:post' post.slug %}" class="symbol"><<</a> Back to <a href="{% url 'blog:post' post.slug %}">homepage</a>
+            <a href="{% url 'blog:post' post.slug %}" class="symbol">&lt;&lt;</a> Back to <a href="{% url 'blog:post' post.slug %}">homepage</a>
         {% else %}
-            <a href="{% url 'blog:post_list' %}" class="symbol"><<</a> Back to <a href="{% url 'blog:post_list' %}">homepage</a>
+            <a href="{% url 'blog:post_list' %}" class="symbol">&lt;&lt;</a> Back to <a href="{% url 'blog:post_list' %}">homepage</a>
         {% endif %}
     </div>
 

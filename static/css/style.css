@@ -404,6 +404,11 @@ footer {
     cursor: default;
 }
 
+/* 404 */
+.msg-403, .msg-404, .msg-500 {
+    padding-bottom: 150px;
+}
+
 /* Mobile */
 @media (max-width: 768px) {
     body {
