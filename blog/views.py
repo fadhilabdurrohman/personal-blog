@@ -5,6 +5,7 @@ from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import AuthenticationForm
 from django.core.exceptions import PermissionDenied
 from django.core.paginator import Paginator
+from django.views.decorators.http import require_POST
 from django.db.models import Q
 from django.http import JsonResponse
 from django.shortcuts import render, redirect, get_object_or_404
@@ -103,13 +104,11 @@ def update_post(request, pk):
     return render(request, 'post_form.html', {'form': form, 'post': post})
 
 @login_required(login_url='/login/')
+@require_POST
 def delete_post(request, pk):
     if not request.user.is_superuser:
         raise PermissionDenied
 
     post = get_object_or_404(Post, pk=pk)
-    if request.method == 'POST':
-        post.delete()
-        return redirect('blog:post_list')
-
-    return render(request, 'post_delete_confirm.html', {'post': post})
+    post.delete()
+    return redirect('blog:post_list')
