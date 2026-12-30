@@ -1,5 +1,6 @@
 @import url('https://jsdelivr.net');
 
+/* Global */
 * {
     padding: 0;
     margin: 0;
@@ -12,6 +13,7 @@ html {
     font-size: 16px;
 }
 
+/* Layout */
 body {
     padding: 30px 200px;
 }
@@ -22,7 +24,7 @@ header {
 
 nav {
     display: flex;
-    gap: 20px
+    gap: 20px;
 }
 
 main {
@@ -34,6 +36,7 @@ footer {
     border-top: 1px solid #000000;
 }
 
+/* Header */
 .header-menu {
     display: flex;
     justify-content: space-between;
@@ -48,6 +51,7 @@ footer {
     text-decoration: none;
 }
 
+/* Post list */
 .post-list {
     display: flex;
     flex-direction: column;
@@ -60,6 +64,7 @@ footer {
     gap: 4px;
 }
 
+/* Search */
 .search-form {
     display: flex;
     width: 100%;
@@ -82,6 +87,7 @@ footer {
     cursor: pointer;
 }
 
+/* Topic filter */
 .topic-filter {
     display: flex;
     flex-wrap: wrap;
@@ -102,6 +108,7 @@ footer {
     font-weight: bold;
 }
 
+/* Post cards */
 .post-items {
     display: flex;
     flex-direction: column;
@@ -119,6 +126,7 @@ footer {
     text-decoration: none;
 }
 
+/* Post detail */
 .post-detail {
     display: flex;
     flex-direction: column;
@@ -133,6 +141,7 @@ footer {
     padding-top: 35px;
 }
 
+/* Post actions */
 .action {
     padding-top: 35px;
     display: flex;
@@ -186,7 +195,7 @@ footer {
     cursor: pointer;
 }
 
-/* Form */
+/* Post form */
 .post-form {
     display: grid;
     grid-template-columns: minmax(0, 600px) 1fr;
@@ -202,13 +211,15 @@ footer {
     grid-column: auto;
 }
 
-.form-post, .topic-select {
+.form-post,
+.topic-select {
     display: flex;
     flex-direction: column;
     gap: 6px;
 }
 
-.form-title, .save-button {
+.form-title,
+.save-button {
     padding: 4px;
     border: 1px solid #000000;
     border-radius: 2px;
@@ -228,7 +239,7 @@ footer {
     padding-top: 35px;
 }
 
-/* Topic */
+/* Topic checkboxes */
 .form-topic {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
@@ -242,11 +253,6 @@ footer {
     cursor: pointer;
 }
 
-.form-back-button {
-    padding-top: 35px;
-}
-
-/* Topic */
 .topic-list > .form-topic {
     display: grid;
     grid-template-rows: repeat(5, auto);
@@ -271,7 +277,7 @@ footer {
     cursor: pointer;
 }
 
-/* Delete */
+/* Delete modal */
 #delete-modal {
     margin: auto;
     padding: 40px 70px;
@@ -322,16 +328,128 @@ footer {
     text-decoration: underline;
 }
 
-/* Button */
+/* Buttons and hover */
 .button {
     cursor: pointer;
 }
 
-/* Hover */
 .button:hover {
     background-color: #EAEADF;
 }
 
 .post-title:hover {
     text-decoration: underline;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    body {
+        padding: 20px 16px;
+        overflow-wrap: anywhere;
+    }
+
+    .header-menu {
+        flex-wrap: wrap;
+        gap: 12px;
+        padding: 0 0 8px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        gap: 8px 16px;
+    }
+
+    main {
+        padding: 32px 0;
+    }
+
+    .post-list {
+        gap: 32px;
+    }
+
+    .post-nav {
+        gap: 10px;
+    }
+
+    .topic-filter {
+        gap: 8px 12px;
+    }
+
+    .post-thumbnail {
+        height: clamp(160px, 48vw, 300px);
+    }
+
+    .post-content {
+        padding-top: 20px;
+        overflow-x: auto;
+    }
+
+    .post-content img,
+    .post-content video {
+        max-width: 100%;
+        height: auto;
+    }
+
+    .post-content figure,
+    .post-content iframe,
+    .form-post input[type="file"] {
+        max-width: 100%;
+    }
+
+    .post-content pre {
+        overflow-x: auto;
+    }
+
+    .action {
+        flex-wrap: wrap;
+        gap: 16px;
+        padding-top: 24px;
+    }
+
+    .post-action {
+        gap: 20px;
+    }
+
+    .search-bar,
+    .form-group input,
+    .form-title,
+    .form-select {
+        font-size: 1rem;
+    }
+
+    .post-form {
+        grid-template-columns: minmax(0, 1fr) 100px;
+    }
+
+    .topic-list > .form-topic {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+        grid-template-rows: none;
+        grid-auto-flow: row;
+        grid-auto-columns: auto;
+        gap: 10px 12px;
+    }
+
+    #delete-modal {
+        box-sizing: border-box;
+        max-width: calc(100% - 32px);
+        padding: 28px 32px;
+    }
+
+    .delete-form {
+        gap: 32px;
+    }
+}
+
+@media (max-width: 480px) {
+    .post-form {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .search-form {
+        gap: 6px;
+    }
+
+    .delete-confirm {
+        font-size: 1.25rem;
+    }
 }
