@@ -5,6 +5,7 @@ app_name = "blog"
 
 urlpatterns = [
     path("", show_post, name="post_list"),
+    path("api/posts/", posts_api, name="posts_api"),
     path("post/<uuid:pk>/", post_detail, name="post"),
     path("login/", login_user, name="login"),
     path("logout/", logout_user, name="logout"),

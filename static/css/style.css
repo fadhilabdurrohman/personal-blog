@@ -82,8 +82,24 @@ footer {
     cursor: pointer;
 }
 
-.topic-filter a {
+.topic-filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+}
+
+.topic-filter button {
+    border: none;
+    cursor: pointer;
     font-size: 0.9rem;
+}
+
+.topic-filter button:hover {
+    text-decoration: underline;
+}
+
+.topic-filter button[aria-pressed="true"] {
+    font-weight: bold;
 }
 
 .post-items {

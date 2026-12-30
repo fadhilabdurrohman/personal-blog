@@ -1,43 +1,16 @@
 {% extends "base.html" %}
+{% load static %}
+
 {% block content %}
-<section class="post-list">
-
+<section class="post-list" data-api="{% url 'blog:posts_api' %}">
     <div class="post-nav">
-        <div class="search">
-            <form class="search-form">
-                <input type="search" class="search-bar" name="query" placeholder="Search...">
-                <button type="submit" class="search-button button">Search</button>
-            </form>
+        <div class="search-form" role="search">
+            <input type="search" class="search-bar" placeholder="Search..." aria-label="Search for articles">
+            <button type="button" class="search-button button">Search</button>
         </div>
-
-        <div class="tag-filter">
-            <a href="{% url 'blog:post_list' %}">Semua</a>
-            {% for tag in tags %}
-                <a href="?tag={{ tag.name|urlencode }}">{{ tag.name }}</a>
-            {% endfor %}
-        </div>
+        <div class="topic-filter"></div>
     </div>
-
-    <div class="post-items">
-        {% for post in posts %}
-            <article class="post-card">
-                {% if post.thumbnail %}
-                    <img class="post-thumbnail" src="{{ post.thumbnail.url }}" alt="{{ post.title }}">
-                {% endif %}
-                <div class="post-info">
-                    <a href="{% url 'blog:post' post.pk %}" class="post-title"><h2>{{ post.title }}</h2></a>
-                    <p class="info">{{ post.created_at|date:"d F Y" }} | Created by {{ post.get_created_by_display }}</p>
-                </div>
-                <div class="post-tag">
-                    {% for tag in post.tag.all %}
-                        <span>{{ tag.name }}</span>
-                    {% endfor %}
-                </div>
-            </article>
-        {% empty %}
-            <p>Tidak ada artikel yang ditemukan.</p>
-        {% endfor %}
-    </div>
-
+    <div class="post-items" aria-live="polite"></div>
 </section>
+<script type="module" src="{% static 'js/post-list.js' %}"></script>
 {% endblock content %}

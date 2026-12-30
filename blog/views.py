@@ -4,22 +4,47 @@ from django.contrib.auth import login, logout
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import AuthenticationForm
 from django.core.exceptions import PermissionDenied
+from django.db.models import Q
+from django.http import JsonResponse
 from django.shortcuts import render, redirect, get_object_or_404
+from django.template.defaultfilters import date
+from django.urls import reverse
 
 # Create your views here.
 
 def show_post(request):
-    posts = Post.objects.all().order_by('-created_at')
-    topics = Topic.objects.all()
-    query = request.GET.get('query', '').strip()
-    selected_topic = request.GET.get('topic', '').strip()
+    return render(request, "post_list.html")
 
-    if query:
-        posts = posts.filter(title__icontains=query)
-    if selected_topic:
-        posts = posts.filter(topics__name=selected_topic)
+def posts_api(request):
+    q = request.GET.get("query", "").strip()
+    topic = request.GET.get("topic", "").strip()
+    posts = Post.objects.prefetch_related("topics").order_by("-created_at")
 
-    return render(request, 'post_list.html', {'posts': posts.distinct(), 'topics': topics, 'query': query, 'selected_topic': selected_topic})
+    if q:
+        posts = posts.filter(
+            Q(title__icontains=q) |
+            Q(content__icontains=q) |
+            Q(topics__name__icontains=q)
+        )
+
+    if topic:
+        posts = posts.filter(topics__name=topic)
+
+    data = []
+    for post in posts.distinct():
+        data.append({
+            "title": post.title,
+            "url": reverse("blog:post", args=[post.pk]),
+            "thumbnail": post.thumbnail.url if post.thumbnail else None,
+            "date": date(post.created_at, "d F Y"),
+            "author": post.get_created_by_display(),
+            "topics": [t.name for t in post.topics.all()],
+        })
+
+    return JsonResponse({
+        "posts": data,
+        "topics": list(Topic.objects.values_list("name", flat=True)),
+    })
 
 def post_detail(request, pk):
     post = get_object_or_404(Post, pk=pk)
